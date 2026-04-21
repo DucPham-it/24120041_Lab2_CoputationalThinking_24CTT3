@@ -1,4 +1,3 @@
-import os
 import secrets
 from urllib.parse import urlencode
 
@@ -6,22 +5,19 @@ import requests
 from fastapi import APIRouter, HTTPException, Request, Depends
 from fastapi.responses import RedirectResponse
 from firebase_admin import auth as admin_auth
-
-from backend.app.schemas.auth import (
-    SignupRequest, LoginRequest, GoogleLoginRequest
-)
 from backend.app.core.firebase_config import get_pyrebase_auth, init_firebase_admin
+from backend.app.core.secret_loader import get_secret_section
 from backend.app.dependencies.auth import get_current_user
+from backend.app.schemas.auth import SignupRequest, LoginRequest, GoogleLoginRequest
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 auth_client = get_pyrebase_auth()
 init_firebase_admin()
 
-
-import streamlit as st
-
-google_cfg = st.secrets["google-login"]
+google_cfg = get_secret_section("google-login")
+if not google_cfg:
+    raise RuntimeError("Missing google-login configuration")
 
 GOOGLE_URL = google_cfg["google-url"]
 GOOGLE_CLIENT_ID = google_cfg["google_client_id"]

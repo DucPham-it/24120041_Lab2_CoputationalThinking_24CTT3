@@ -1,19 +1,23 @@
-import os
-import json
 import pyrebase
 import firebase_admin
-import streamlit as st
 
 from firebase_admin import credentials, firestore
+from backend.app.core.secret_loader import get_secret_section
 
 def get_pyrebase_auth():
-    firebase_cfg = st.secrets["firebase_client"]
+    firebase_cfg = get_secret_section("firebase_client")
+    if not firebase_cfg:
+        raise RuntimeError("Missing firebase_client configuration")
+
     firebase_app = pyrebase.initialize_app(firebase_cfg)
     return firebase_app.auth()
 
 def init_firebase_admin():
     if not firebase_admin._apps:
-        cred_dict = dict(st.secrets["firebase_admin"])
+        cred_dict = get_secret_section("firebase_admin")
+        if not cred_dict:
+            raise RuntimeError("Missing firebase_admin configuration")
+
         cred = credentials.Certificate(cred_dict)
         firebase_admin.initialize_app(cred)
 
