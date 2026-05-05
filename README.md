@@ -144,7 +144,7 @@ Mỗi conversation lưu các thông tin:
 Hệ thống hiện dùng Ollama cục bộ với mặc định:
 
 - `OLLAMA_HOST=http://localhost:11434`
-- `OLLAMA_MODEL=llama3.2:1b`
+- `OLLAMA_MODEL=qwen2.5:3b`
 
 ## 9. Cách Vận Hành Hệ Thống
 
@@ -174,7 +174,7 @@ pip install -r requirements.txt
 Ví dụ pull model:
 
 ```bash
-ollama pull llama3.2:1b
+ollama pull qwen2.5:3b
 ```
 
 Sau đó đảm bảo Ollama server đang hoạt động tại:
@@ -186,7 +186,7 @@ http://localhost:11434
 ### 9.4 Chạy Backend
 
 ```bash
-./.venv/bin/uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
+uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 Kiểm tra nhanh:
@@ -197,7 +197,7 @@ http://localhost:8000/health
 
 ### 9.5 Chạy Frontend
 
-Ví dụ chạy ở cổng `8502`:
+Ví dụ chạy ở cổng `8501`:
 
 ```bash
 python -m streamlit run frontend/app.py --server.headless false --server.port 8501
@@ -238,11 +238,6 @@ Cần các thông tin:
 - `firebase_web_api_key`
 - `frontend_url`
 - `cookie_secure`
-
-Lưu ý:
-
-- Nếu frontend chạy ở `8501` thì `frontend_url` phải đúng là `http://localhost:8501`
-- `google_redirect_uri` phải trỏ đúng về backend callback, ví dụ:
 
 ```text
 http://localhost:8000/auth/google/callback
@@ -288,6 +283,10 @@ http://localhost:8000/auth/google/callback
 - Thêm quản lý hồ sơ người dùng.
 - Triển khai trên cloud với domain riêng và HTTPS.
 
-## 15. Kết Luận
+## 15. Video Demo
+
+- Đường dẫn video demo: `https://youtu.be/7r1dKS25PkQ?si=90h9b7Em-OE24hDb`
+
+## 16. Kết Luận
 
 Đề tài Mika Chat đã xây dựng được một hệ thống chatbot web có xác thực người dùng, có giao diện trực quan, có kết nối mô hình AI cục bộ qua Ollama, và có khả năng lưu trữ hội thoại trên Firestore. Đây là nền tảng phù hợp để tiếp tục phát triển thành một hệ thống trợ lý học tập hoặc chatbot nội bộ hoàn chỉnh hơn trong các giai đoạn tiếp theo.

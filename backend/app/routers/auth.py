@@ -12,9 +12,6 @@ from backend.app.schemas.auth import SignupRequest, LoginRequest, GoogleLoginReq
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
-auth_client = get_pyrebase_auth()
-init_firebase_admin()
-
 google_cfg = get_secret_section("google-login")
 if not google_cfg:
     raise RuntimeError("Missing google-login configuration")
@@ -28,9 +25,14 @@ FRONTEND_URL = google_cfg["frontend_url"]
 COOKIE_SECURE = google_cfg["cookie_secure"]
 
 
+def get_auth_client():
+    return get_pyrebase_auth()
+
+
 @router.post("/signup")
 def signup(payload: SignupRequest):
     try:
+        auth_client = get_auth_client()
         auth_client.create_user_with_email_and_password(payload.email, payload.password)
         return {"message": "Tạo tài khoản thành công"}
     except Exception as e:
@@ -40,6 +42,7 @@ def signup(payload: SignupRequest):
 @router.post("/login")
 def login(payload: LoginRequest):
     try:
+        auth_client = get_auth_client()
         user = auth_client.sign_in_with_email_and_password(payload.email, payload.password)
         return {
             "email": payload.email,
@@ -54,6 +57,7 @@ def login(payload: LoginRequest):
 @router.post("/google")
 def google_login(payload: GoogleLoginRequest):
     try:
+        init_firebase_admin()
         decoded = admin_auth.verify_id_token(payload.id_token)
         return {
             "email": decoded.get("email"),
@@ -138,7 +142,8 @@ def google_callback(
         raise HTTPException(status_code=400, detail="Google did not return id_token")
 
     firebase_resp = requests.post(
-        f"https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key={FIREBASE_WEB_API_KEY}",
+        "https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp"
+        f"?key={FIREBASE_WEB_API_KEY}",
         json={
             "postBody": urlencode({
                 "id_token": google_id_token,

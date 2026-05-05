@@ -17,6 +17,16 @@ app.add_middleware(
 app.include_router(auth_router)
 app.include_router(chat_router)
 
+
+@app.get("/")
+def root():
+    return {
+        "message": "Mika Backend is running",
+        "docs": "/docs",
+        "health": "/health",
+    }
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}

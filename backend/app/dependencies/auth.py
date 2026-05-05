@@ -1,14 +1,21 @@
-from fastapi import Header, HTTPException
+from fastapi import HTTPException, Security
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from firebase_admin import auth as admin_auth
 from backend.app.core.firebase_config import init_firebase_admin
 
-def get_current_user(authorization: str = Header(...)):
+
+bearer_scheme = HTTPBearer(scheme_name="FirebaseAuth")
+
+
+def get_current_user(
+    credentials: HTTPAuthorizationCredentials = Security(bearer_scheme),
+):
     init_firebase_admin()
 
-    if not authorization.startswith("Bearer "):
+    if credentials.scheme.lower() != "bearer":
         raise HTTPException(status_code=401, detail="Invalid authorization header")
 
-    token = authorization.replace("Bearer ", "").strip()
+    token = credentials.credentials.strip()
 
     try:
         decoded = admin_auth.verify_id_token(token)

@@ -40,6 +40,7 @@ def init_state():
     st.session_state.setdefault("show_signup", False)
     st.session_state.setdefault("show_login", True)
     st.session_state.setdefault("conversations", [])
+    st.session_state.setdefault("pending_taskbar_selection", None)
     st.session_state.setdefault("taskbar_selection", TASK_NEW_CHAT)
     st.session_state.setdefault("active_conversation_id", TASK_NEW_CHAT)
     st.session_state.setdefault("loaded_conversation_id", TASK_NEW_CHAT)
@@ -66,6 +67,19 @@ def set_new_chat_view():
     st.session_state.loaded_conversation_id = TASK_NEW_CHAT
     st.session_state.current_conversation_title = "Chat mới"
     st.session_state.current_conversation_updated_at = None
+
+
+def queue_taskbar_selection(selection: str):
+    st.session_state.pending_taskbar_selection = selection
+
+
+def apply_pending_taskbar_selection():
+    pending_selection = st.session_state.pending_taskbar_selection
+    if not pending_selection:
+        return
+
+    st.session_state.taskbar_selection = pending_selection
+    st.session_state.pending_taskbar_selection = None
 
 
 def load_google_login_url():
@@ -163,7 +177,7 @@ def upsert_local_conversation(conversation_id: str, title: str, updated_at):
                 "id": conversation_id,
                 "title": title,
                 "updated_at": updated_at,
-                "model": "llama3.2:1b",
+                "model": "qwen2.5:3b",
             }
         )
 
@@ -321,7 +335,7 @@ def reset_current_chat():
 def logout():
     st.session_state.user = None
     st.session_state.conversations = []
-    st.session_state.taskbar_selection = TASK_NEW_CHAT
+    queue_taskbar_selection(TASK_NEW_CHAT)
     set_new_chat_view()
     clear_session_query_param()
     clear_google_query_params()
@@ -539,6 +553,8 @@ def signup_form():
 
 
 def render_auth_page():
+    st.markdown("<div class='auth-page-marker'></div>", unsafe_allow_html=True)
+
     left_spacer, auth_col, right_spacer = st.columns([0.35, 1, 0.35], gap="large")
 
     with left_spacer:
@@ -641,7 +657,7 @@ def handle_chat_submission(prompt: str):
 
     if new_conversation_id:
         st.session_state.active_conversation_id = new_conversation_id
-        st.session_state.taskbar_selection = new_conversation_id
+        queue_taskbar_selection(new_conversation_id)
         st.session_state.loaded_conversation_id = new_conversation_id
     else:
         set_new_chat_view()
@@ -672,7 +688,6 @@ def render_account_sidebar():
 
     if st.button("Làm mới logs", key="refresh_conversations", use_container_width=True):
         load_conversations_list()
-        ensure_valid_task_selection()
         st.rerun()
 
     if st.button("Đăng xuất", key="logout_button", use_container_width=True):
@@ -713,6 +728,7 @@ def render_chatbox_panel():
 
 
 def render_workspace():
+    apply_pending_taskbar_selection()
     ensure_valid_task_selection()
     sync_selected_view()
 

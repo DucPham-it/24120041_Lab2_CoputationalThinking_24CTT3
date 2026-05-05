@@ -3,11 +3,13 @@ from datetime import datetime, timezone
 from backend.app.core.firebase_config import get_firestore
 from firebase_admin import firestore
 
-db = get_firestore()
+
+def _db():
+    return get_firestore()
 
 
 def _conversation_collection(uid: str):
-    return db.collection("conversations").document(uid).collection("items")
+    return _db().collection("conversations").document(uid).collection("items")
 
 
 def _conversation_doc(uid: str, conversation_id: str):

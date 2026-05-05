@@ -65,6 +65,62 @@ body {
     background: radial-gradient(circle, rgba(159, 220, 179, 0.44) 0%, rgba(159, 220, 179, 0) 70%);
 }
 
+.auth-page-marker {
+    display: none;
+}
+
+.stApp:has(.auth-page-marker) {
+    background-color: #edf2ee;
+    background-image:
+        linear-gradient(116deg, rgba(15, 46, 54, 0.96) 0%, rgba(21, 72, 66, 0.94) 39%, transparent 39.2%),
+        linear-gradient(116deg, transparent 0%, transparent 39%, rgba(247, 250, 244, 0.96) 39.2%, rgba(232, 241, 235, 0.98) 100%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 84px),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 84px);
+    background-attachment: fixed;
+}
+
+.stApp:has(.auth-page-marker)::before,
+.stApp:has(.auth-page-marker)::after {
+    display: none;
+}
+
+.stApp:has(.auth-page-marker) .block-container {
+    max-width: 1180px;
+    min-height: 100vh;
+    padding-top: 8vh;
+    padding-bottom: 8vh;
+}
+
+.stApp:has(.auth-page-marker) section.panel-heading,
+.stApp:has(.auth-page-marker) div[data-testid="stForm"],
+.stApp:has(.auth-page-marker) a.auth-link {
+    border-color: rgba(16, 60, 58, 0.18);
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 28px 70px rgba(15, 46, 54, 0.18);
+}
+
+.stApp:has(.auth-page-marker) section.panel-heading {
+    margin-bottom: 1rem;
+}
+
+.stApp:has(.auth-page-marker) section.panel-heading h2 {
+    color: #102e36;
+}
+
+.stApp:has(.auth-page-marker) .eyebrow,
+.stApp:has(.auth-page-marker) .divider-label {
+    color: #17483f;
+}
+
+.stApp:has(.auth-page-marker) a.auth-link {
+    color: #102e36;
+}
+
+.stApp:has(.auth-page-marker) a.auth-link:hover {
+    background: #ffffff;
+    border-color: rgba(47, 133, 90, 0.36);
+}
+
 .block-container {
     max-width: 100%;
     padding-top: 1.6rem;
@@ -182,7 +238,7 @@ div[data-testid="stForm"] {
     padding: 1.4rem;
     border-radius: 28px;
     border: 1px solid var(--border-soft);
-    background: rgba(215, 2, 2, 0.68);
+    background: rgba(255, 255, 255, 0.78);
     box-shadow: var(--shadow-soft);
 }
 
@@ -239,7 +295,7 @@ a.auth-link {
     padding: 0.75rem 1rem;
     border-radius: 18px;
     border: 1px solid rgba(63, 143, 97, 0.22);
-    background: rgba(235, 0, 0, 0.78);
+    background: rgba(255, 255, 255, 0.78);
     color: var(--text-main);
     font-weight: 700;
     text-decoration: none;
@@ -279,7 +335,7 @@ div[data-testid="stTabs"] {
     padding: 0.95rem 1rem !important;
     border-radius: 16px !important;
     border: 1px solid rgba(63, 143, 97, 0.18) !important;
-    background: rgba(255, 255, 255, 0.76) !important;
+    background: rgba(215, 215, 215, 0.76) !important;
     box-shadow: 0 8px 24px rgba(35, 88, 60, 0.06);
     transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
@@ -402,7 +458,7 @@ div[data-testid="stAlert"] {
 }
 
 div[data-testid="stAlert"][data-baseweb="notification"] {
-    background: linear-gradient(135deg, #8f1d2c 0%, #c22e41 100%) !important;
+    background: linear-gradient(135deg, #cd2020 0%, #c22e41 100%) !important;
     border: 1px solid #6f1020 !important;
     box-shadow: 0 16px 38px rgba(111, 16, 32, 0.28);
 }
@@ -444,6 +500,19 @@ div[data-testid="stAlert"][data-baseweb="notification"] [data-testid="stMarkdown
 }
 
 @media (max-width: 960px) {
+    .stApp:has(.auth-page-marker) {
+        background-image:
+            linear-gradient(180deg, rgba(15, 46, 54, 0.96) 0%, rgba(21, 72, 66, 0.94) 32%, transparent 32.2%),
+            linear-gradient(180deg, transparent 0%, transparent 32%, rgba(247, 250, 244, 0.96) 32.2%, rgba(232, 241, 235, 0.98) 100%),
+            repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 72px),
+            repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 72px);
+    }
+
+    .stApp:has(.auth-page-marker) .block-container {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
     .block-container {
         padding-top: 1.4rem;
     }
