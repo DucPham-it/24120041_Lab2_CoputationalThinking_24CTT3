@@ -287,6 +287,3 @@ http://localhost:8000/auth/google/callback
 
 - Đường dẫn video demo: `https://youtu.be/7r1dKS25PkQ?si=90h9b7Em-OE24hDb`
 
-## 16. Kết Luận
-
-Đề tài Mika Chat đã xây dựng được một hệ thống chatbot web có xác thực người dùng, có giao diện trực quan, có kết nối mô hình AI cục bộ qua Ollama, và có khả năng lưu trữ hội thoại trên Firestore. Đây là nền tảng phù hợp để tiếp tục phát triển thành một hệ thống trợ lý học tập hoặc chatbot nội bộ hoàn chỉnh hơn trong các giai đoạn tiếp theo.
