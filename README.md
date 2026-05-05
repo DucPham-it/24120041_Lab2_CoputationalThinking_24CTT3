@@ -285,4 +285,4 @@ http://localhost:8000/auth/google/callback
 
 ## 15. Video Demo
 
-[![Watch the video](https://img.youtube.com/vi/https://youtu.be/7r1dKS25PkQ/0.jpg)](https://youtu.be/7r1dKS25PkQ)
+[![Watch the video](https://img.youtube.com/vi/7r1dKS25PkQ/0.jpg)](https://youtu.be/7r1dKS25PkQ)
