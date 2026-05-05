@@ -285,5 +285,4 @@ http://localhost:8000/auth/google/callback
 
 ## 15. Video Demo
 
-- Đường dẫn video demo: `https://youtu.be/7r1dKS25PkQ?si=90h9b7Em-OE24hDb`
-
+[![Watch the video](https://img.youtube.com/vi/https://youtu.be/7r1dKS25PkQ/0.jpg)](https://youtu.be/7r1dKS25PkQ)
